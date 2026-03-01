@@ -1,7 +1,6 @@
 from datetime import datetime
 import os
 
-def generate_log(data):
     # TODO: Implement log generation logic
 
     # STEP 1: Validate input
@@ -15,5 +14,32 @@ def generate_log(data):
     # Example: file.write(f"{entry}\n")
 
     # STEP 4: Print a confirmation message with the filename
+# lib/generate_log.py
 
-    pass
+def generate_log(log_entries):
+    """
+    Generate a timestamped log file from a list of strings.
+    Returns the filename created.
+    Raises ValueError if input is not a list.
+    """
+    # Raise error if input is not a list
+    if not isinstance(log_entries, list):
+        raise ValueError("Input must be a list")
+
+    # Create filename using current date
+    filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
+
+    # Write each entry to the file
+    with open(filename, "w") as file:
+        for entry in log_entries:
+            file.write(f"{entry}\n")
+
+    # Return filename so tests can check it
+    return filename
+
+
+# Example usage (optional)
+if __name__ == "__main__":
+    sample_entries = ["User logged in", "Report exported"]
+    generated_file = generate_log(sample_entries)
+    print(f"Log written to {generated_file}")
